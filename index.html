@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liang Aircond</title>
+<meta name="description" content="Liang Aircond 家庭冷气清洗、维修、安装 · 森美兰 & 雪兰莪 · WhatsApp 016-388 7127">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, reliable home-service technician — clear, no hype
+   IDEA: a cool-air service card: the split unit blowing calm air into a home
+   PICTURE: layered SVG of a wall split unit above a sofa with airflow ribbons
+   COLOUR and TYPE: white + deep sky blue #0b5fa5, support ice #e6f3fc, accent fresh cyan #18b6d6; Plus Jakarta Sans + Noto Sans SC
+   LAYOUT: blue hero band full width, services grid, price table, areas, booking form in one column, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071725);--ink:light-dark(#0d2233,#e8f3fb);--mut:light-dark(#4c6274,#9fb6c7);
+--blue:light-dark(#0b5fa5,#2b8ad6);--deep:light-dark(#073f70,#0a2a46);--ice:light-dark(#e8f4fd,#0e2436);
+--line:light-dark(#d4e5f2,#1d3a52);--acc:#18b6d6;--card:light-dark(#fff,#0c1f30);--wa:#1fa855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Plus Jakarta Sans","Noto Sans SC",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--blue)}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);font-weight:500;padding:8px 0}
+.links a:hover{color:var(--blue)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mut);font:600 14px/1 inherit;padding:10px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(max-width:760px){.links{display:none}.lang{margin-inline-start:auto}}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--blue),var(--deep));color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:6px 0 16px}
+.hero p{color:#d6ebfa;font-size:17px;max-width:46ch;margin:0 0 24px}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.wa:hover{filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:#cfe6f7}
+.facts b{display:block;color:#fff;font-size:15px}
+.scene{width:100%;aspect-ratio:5/4;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(0,20,50,.35)}
+.scene svg{width:100%;height:100%;display:block}
+.flow{animation:drift 3.5s ease-in-out infinite}
+.flow:nth-child(2){animation-delay:.6s}.flow:nth-child(3){animation-delay:1.2s}
+@keyframes drift{0%{opacity:0;transform:translateY(-6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(26px)}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none;opacity:.7}html{scroll-behavior:auto}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--ice);display:grid;place-items:center;margin-bottom:14px}
+.svc .ic svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:19px;margin-bottom:6px}
+.svc p{color:var(--mut);margin:0 0 12px;font-size:15px}
+.svc .from{font-weight:700;color:var(--blue)}
+/* prices */
+.ice{background:var(--ice)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:14px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--blue);color:#fff;font-weight:600;font-size:15px}
+td.p{text-align:end;white-space:nowrap;font-weight:700;color:var(--blue)}
+th.p{text-align:end}
+td small{display:block;color:var(--mut);font-size:13px}
+.note{color:var(--mut);font-size:14px;margin-top:12px}
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.area{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.area h3{font-size:21px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.area h3 span{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--ice);border-radius:999px;padding:6px 12px;font-size:14px}
+/* why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;margin-top:8px}
+.why div b{display:block;font-size:17px;margin-bottom:4px}
+.why div p{margin:0;color:var(--mut);font-size:15px}
+/* form */
+.book .wrap{max-width:640px}
+form{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label i{color:#d6455d;font-style:normal}
+input,select,textarea{font:16px/1.4 inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.err{border-color:#d6455d}
+#msg{color:#d6455d;font-size:14px;min-height:1em;margin:0}
+form .btn.wa{width:100%;font-size:17px}
+/* footer */
+footer{background:var(--deep);color:#cfe3f3}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer b{color:#fff}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.fab svg{width:30px;height:30px;fill:#fff}
+@media(max-width:600px){table{font-size:14px}th,td{padding:12px 10px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40"><rect x="3" y="8" width="34" height="14" rx="5" fill="#0b5fa5"/><rect x="7" y="17" width="26" height="2" rx="1" fill="#bfe3f7"/><path d="M12 26c0 3 2 4 2 7M20 26c0 3 2 4 2 7M28 26c0 3 2 4 2 7" stroke="#18b6d6" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Liang Aircond</a>
+  <div class="links"><a href="#services" data-i="navSvc"></a><a href="#prices" data-i="navPrice"></a><a href="#areas" data-i="navArea"></a><a href="#book" data-i="navBook"></a></div>
+  <div class="lang" role="group" aria-label="Language"><button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="ms">BM</button></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <span class="tag" data-i="tag"></span>
+    <h1 data-i="h1"></h1>
+    <p data-i="sub"></p>
+    <div class="cta">
+      <a class="btn wa waLink" href="https://wa.me/60163887127"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><use href="#wa"/></svg><span data-i="ctaWa"></span></a>
+      <a class="btn ghost" href="#book" data-i="ctaBook"></a>
+    </div>
+    <div class="facts"><div><b>016-388 7127</b>WhatsApp</div><div><b data-i="f1b"></b><span data-i="f1"></span></div><div><b data-i="f2b"></b><span data-i="f2"></span></div></div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f9fd"/><stop offset="1" stop-color="#dbeaf5"/></linearGradient>
+        <linearGradient id="unit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3edf5"/></linearGradient>
+        <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86c9"/><stop offset="1" stop-color="#1d6aa6"/></linearGradient>
+        <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></symbol>
+      </defs>
+      <rect width="500" height="400" fill="url(#wall)"/>
+      <rect y="300" width="500" height="100" fill="#c9dcea"/>
+      <rect y="296" width="500" height="6" fill="#b5cddf"/>
+      <!-- window -->
+      <rect x="34" y="60" width="120" height="150" rx="8" fill="#9fd3f0"/><rect x="34" y="60" width="120" height="150" rx="8" fill="none" stroke="#fff" stroke-width="8"/><line x1="94" y1="60" x2="94" y2="210" stroke="#fff" stroke-width="6"/>
+      <circle cx="126" cy="92" r="14" fill="#fff6c8" opacity=".9"/>
+      <!-- aircon unit -->
+      <ellipse cx="320" cy="124" rx="150" ry="10" fill="#0b3d66" opacity=".12"/>
+      <rect x="185" y="52" width="270" height="72" rx="18" fill="url(#unit)" stroke="#c6d8e6" stroke-width="2"/>
+      <rect x="185" y="52" width="270" height="10" rx="5" fill="#ffffff"/>
+      <rect x="205" y="102" width="230" height="10" rx="5" fill="#cfe0ec"/>
+      <circle cx="430" cy="74" r="4" fill="#18b6d6"/>
+      <text x="214" y="82" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="14" fill="#0b5fa5">LIANG</text>
+      <!-- airflow -->
+      <g fill="none" stroke="#18b6d6" stroke-width="5" stroke-linecap="round">
+        <path class="flow" d="M220 132c10 20 -10 34 4 56"/>
+        <path class="flow" d="M300 132c10 20 -10 34 4 56"/>
+        <path class="flow" d="M380 132c10 20 -10 34 4 56"/>
+      </g>
+      <!-- plant -->
+      <rect x="44" y="258" width="40" height="44" rx="6" fill="#ffffff"/>
+      <path d="M64 258c-20-30-10-52 0-60 10 8 20 30 0 60zM64 258c-30-14-36-34-30-44 12 2 30 20 30 44zM64 258c30-14 36-34 30-44-12 2-30 20-30 44z" fill="#3fae7a"/>
+      <!-- sofa -->
+      <ellipse cx="320" cy="312" rx="165" ry="12" fill="#0b3d66" opacity=".15"/>
+      <rect x="170" y="216" width="300" height="70" rx="22" fill="url(#sofa)"/>
+      <rect x="150" y="246" width="44" height="66" rx="16" fill="#1a5f95"/>
+      <rect x="446" y="246" width="44" height="66" rx="16" fill="#1a5f95"/>
+      <rect x="186" y="262" width="270" height="46" rx="14" fill="#2b7cbc"/>
+      <rect x="186" y="262" width="270" height="6" rx="3" fill="#5aa6dc"/>
+      <rect x="214" y="226" width="60" height="44" rx="12" fill="#e6f3fc"/>
+      <rect x="370" y="230" width="56" height="40" rx="12" fill="#bfe3f7"/>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="services"><div class="wrap">
+  <h2 data-i="svcT"></h2><p class="lead" data-i="svcL"></p>
+  <div class="grid" id="svcGrid"></div>
+</div></section>
+
+<section class="band ice" id="prices"><div class="wrap">
+  <h2 data-i="priceT"></h2><p class="lead" data-i="priceL"></p>
+  <table><thead><tr><th data-i="thSvc"></th><th class="p" data-i="thFrom"></th></tr></thead><tbody id="priceRows"></tbody></table>
+  <p class="note" data-i="priceN"></p>
+</div></section>
+
+<section class="band" id="areas"><div class="wrap">
+  <h2 data-i="areaT"></h2><p class="lead" data-i="areaL"></p>
+  <div class="areas">
+    <div class="area"><h3><span></span>Selangor</h3><div class="chips" id="selChips"></div></div>
+    <div class="area"><h3><span></span>Negeri Sembilan</h3><div class="chips" id="n9Chips"></div></div>
+  </div>
+  <div class="why" id="why"></div>
+</div></section>
+
+<section class="band ice book" id="book"><div class="wrap">
+  <h2 data-i="bookT"></h2><p class="lead" data-i="bookL"></p>
+  <form id="f" novalidate>
+    <div class="row">
+      <label><span><span data-i="fName"></span> <i>*</i></span><input id="name" autocomplete="name"></label>
+      <label><span><span data-i="fState"></span> <i>*</i></span><select id="state"><option value="Selangor">Selangor</option><option value="Negeri Sembilan">Negeri Sembilan</option></select></label>
+    </div>
+    <label><span><span data-i="fTown"></span> <i>*</i></span><input id="town" autocomplete="address-level2"></label>
+    <div class="row">
+      <label><span><span data-i="fSvc"></span> <i>*</i></span><select id="svc"></select></label>
+      <label><span data-i="fUnits"></span><select id="units"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+    </div>
+    <div class="row">
+      <label><span data-i="fDate"></span><input id="date" type="date"></label>
+      <label><span data-i="fTime"></span><select id="time"></select></label>
+    </div>
+    <label><span data-i="fNote"></span><textarea id="note"></textarea></label>
+    <p id="msg" role="alert"></p>
+    <a class="btn wa" id="send" href="https://wa.me/60163887127"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><use href="#wa"/></svg><span data-i="fSend"></span></a>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Liang Aircond</b><br><span data-i="foot"></span></div>
+  <div>WhatsApp: <b>016-388 7127</b></div>
+</div></footer>
+<a class="fab waLink" href="https://wa.me/60163887127" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></a>
+
+<script>
+{
+const WA='60163887127';
+// Prices in RM ("from"). Edit here.
+const PRICE={clean:70,chem:120,overhaul:200,gas:60,install:250,repair:50};
+const ICON={
+clean:'<path d="M4 6h16v6H4zM7 15c0 2-1 3-1 4M12 15c0 2-1 3-1 4M17 15c0 2-1 3-1 4"/>',
+chem:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10"/>',
+overhaul:'<path d="M14 7l3-3 3 3-3 3M17 4v8a5 5 0 0 1-5 5H4M8 13l-4 4 4 4"/>',
+gas:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+install:'<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/>',
+repair:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'};
+const T={
+zh:{navSvc:'服务',navPrice:'价格',navArea:'服务地区',navBook:'预约',tag:'家庭冷气专家 · 森美兰 & 雪兰莪',
+h1:'冷气不冷、漏水、有异味？我们上门帮你搞定',sub:'Liang Aircond 提供家庭冷气清洗、化学洗、充气、维修和安装。价格透明，准时上门，做完清理干净。',
+ctaWa:'WhatsApp 咨询',ctaBook:'在线预约',f1b:'上门服务',f1:'带齐工具',f2b:'价格透明',f2:'先报价后施工',
+svcT:'我们的服务',svcL:'专做家庭分体式冷气（壁挂式），各品牌都可以处理。',
+priceT:'服务起价',priceL:'以下为 1.0–1.5 匹壁挂式冷气的起价，实际价格按机型、匹数和现场情况报价。',
+thSvc:'服务',thFrom:'起价',priceN:'多台一起做有优惠。价格不含零件，换零件前会先报价，经你同意才施工。',
+areaT:'服务地区',areaL:'主要覆盖雪兰莪和森美兰。下面没列出的地区也可以 WhatsApp 问问。',
+bookT:'在线预约',bookL:'填好资料后按下方按钮，会自动打开 WhatsApp 并带上预约内容，我们会尽快回复确认时间。',
+fName:'名字',fState:'州属',fTown:'地区 / 花园名',fSvc:'需要的服务',fUnits:'冷气数量',fDate:'希望日期',fTime:'希望时段',fNote:'问题描述（可选）',fSend:'用 WhatsApp 发送预约',
+miss:'请填写带 * 的栏位',foot:'家庭冷气清洗 · 维修 · 安装 · 雪兰莪 & 森美兰',
+times:['不拘','早上 9am–12pm','下午 12pm–4pm','傍晚 4pm–7pm'],
+msgHead:'你好 Liang Aircond，我想预约：',k:{name:'名字',area:'地区',svc:'服务',units:'冷气数量',date:'日期',time:'时段',note:'备注'},
+svc:{clean:['一般清洗','清洗滤网、蒸发器和排水，恢复冷度、减少异味。'],chem:['化学清洗','拆下面板用专用药水深层清洗，适合很久没洗或有异味。'],overhaul:['全拆洗（Overhaul）','整台室内机拆下彻底清洗，适合严重脏污或发霉。'],gas:['检查及充气','检查压力和漏点，补充冷媒（R32 / R410A / R22）。'],install:['新机安装 / 移机','新冷气安装、旧机拆除和移位，含基本铜管和支架。'],repair:['检查维修','不冷、漏水、跳电、异响等问题，上门检查找原因。']},
+why:[['准时上门','约好时间就到，迟到会先通知。'],['先报价','检查后先讲清楚价钱，同意才做。'],['干净收尾','铺布遮盖，做完清理现场。'],['售后保障','维修和安装都有保修，有问题随时找我们。']]},
+en:{navSvc:'Services',navPrice:'Prices',navArea:'Areas',navBook:'Book',tag:'Home aircond specialist · N. Sembilan & Selangor',
+h1:'Aircond not cold, leaking or smelly? We fix it at your home',sub:'Liang Aircond does home aircond cleaning, chemical wash, gas top-up, repair and installation. Clear prices, on time, and we clean up after.',
+ctaWa:'Chat on WhatsApp',ctaBook:'Book online',f1b:'Home visit',f1:'All tools brought',f2b:'Clear pricing',f2:'Quote before work',
+svcT:'Our services',svcL:'We work on home split (wall-mounted) units of all brands.',
+priceT:'Starting prices',priceL:'Starting prices for a 1.0–1.5 HP wall unit. Final price depends on model, HP and site condition.',
+thSvc:'Service',thFrom:'From',priceN:'Discounts for multiple units. Parts are extra; we quote first and only proceed with your OK.',
+areaT:'Service areas',areaL:'Mainly Selangor and Negeri Sembilan. Not listed? WhatsApp us to check.',
+bookT:'Book online',bookL:'Fill in the form and press the button. WhatsApp opens with your booking details, and we reply to confirm a time.',
+fName:'Name',fState:'State',fTown:'Area / taman',fSvc:'Service needed',fUnits:'Number of units',fDate:'Preferred date',fTime:'Preferred time',fNote:'Describe the problem (optional)',fSend:'Send booking on WhatsApp',
+miss:'Please fill in the fields marked *',foot:'Home aircond cleaning · repair · installation · Selangor & Negeri Sembilan',
+times:['Any time','Morning 9am–12pm','Afternoon 12pm–4pm','Evening 4pm–7pm'],
+msgHead:'Hi Liang Aircond, I would like to book:',k:{name:'Name',area:'Area',svc:'Service',units:'Units',date:'Date',time:'Time',note:'Notes'},
+svc:{clean:['General service','Clean filters, coil and drain to bring back cooling and remove smells.'],chem:['Chemical wash','Deep clean with special solution, for units not washed in a long time or smelly.'],overhaul:['Chemical overhaul','Indoor unit fully dismantled and washed, for heavy dirt or mould.'],gas:['Check & gas top-up','Check pressure and leaks, top up refrigerant (R32 / R410A / R22).'],install:['Installation / relocation','New unit install, old unit removal and relocation, basic piping and bracket included.'],repair:['Inspection & repair','Not cold, leaking, tripping or noisy? We find the cause on site.']},
+why:[['On time','We arrive when agreed and tell you early if delayed.'],['Quote first','We explain the price after checking and only start with your OK.'],['Clean finish','We cover your floor and furniture and clean up after.'],['Warranty','Repairs and installs come with warranty. Contact us anytime.']]},
+ms:{navSvc:'Servis',navPrice:'Harga',navArea:'Kawasan',navBook:'Tempah',tag:'Pakar aircond rumah · N. Sembilan & Selangor',
+h1:'Aircond tak sejuk, bocor atau berbau? Kami datang ke rumah anda',sub:'Liang Aircond menyediakan servis cuci aircond, chemical wash, tambah gas, baiki dan pasang. Harga jelas, tepat masa, kemas selepas kerja.',
+ctaWa:'WhatsApp kami',ctaBook:'Tempah online',f1b:'Servis ke rumah',f1:'Lengkap dengan alatan',f2b:'Harga jelas',f2:'Sebut harga dulu',
+svcT:'Servis kami',svcL:'Kami servis aircond split (dinding) rumah untuk semua jenama.',
+priceT:'Harga bermula',priceL:'Harga bermula untuk unit dinding 1.0–1.5 HP. Harga akhir ikut model, HP dan keadaan tapak.',
+thSvc:'Servis',thFrom:'Dari',priceN:'Diskaun untuk banyak unit. Alat ganti tidak termasuk; kami beri harga dulu dan buat selepas anda setuju.',
+areaT:'Kawasan servis',areaL:'Utama di Selangor dan Negeri Sembilan. Kawasan tiada dalam senarai? WhatsApp untuk semak.',
+bookT:'Tempah online',bookL:'Isi borang dan tekan butang. WhatsApp akan dibuka dengan butiran tempahan, dan kami akan balas untuk sahkan masa.',
+fName:'Nama',fState:'Negeri',fTown:'Kawasan / taman',fSvc:'Servis diperlukan',fUnits:'Bilangan unit',fDate:'Tarikh pilihan',fTime:'Masa pilihan',fNote:'Terangkan masalah (pilihan)',fSend:'Hantar tempahan di WhatsApp',
+miss:'Sila isi ruangan bertanda *',foot:'Cuci · baiki · pasang aircond rumah · Selangor & Negeri Sembilan',
+times:['Bila-bila masa','Pagi 9am–12pm','Tengah hari 12pm–4pm','Petang 4pm–7pm'],
+msgHead:'Hai Liang Aircond, saya ingin tempah:',k:{name:'Nama',area:'Kawasan',svc:'Servis',units:'Unit',date:'Tarikh',time:'Masa',note:'Catatan'},
+svc:{clean:['Servis biasa','Cuci penapis, coil dan saluran air supaya sejuk semula dan hilang bau.'],chem:['Chemical wash','Cucian mendalam dengan cecair khas, untuk unit lama tak dicuci atau berbau.'],overhaul:['Chemical overhaul','Unit dalam dibuka sepenuhnya dan dicuci, untuk kotoran teruk atau kulat.'],gas:['Periksa & tambah gas','Periksa tekanan dan kebocoran, tambah gas (R32 / R410A / R22).'],install:['Pasang / pindah unit','Pasang unit baru, buka unit lama dan pindah, termasuk paip asas dan bracket.'],repair:['Periksa & baiki','Tak sejuk, bocor, trip atau bising? Kami cari punca di rumah anda.']},
+why:[['Tepat masa','Kami sampai ikut janji dan maklum awal jika lewat.'],['Harga dulu','Kami terangkan harga selepas periksa dan buat bila anda setuju.'],['Kemas','Lantai dan perabot dilindungi, tempat dikemas selepas kerja.'],['Waranti','Kerja baiki dan pasang ada waranti. Hubungi kami bila-bila masa.']]}};
+const SEL=['Shah Alam','Klang','Petaling Jaya','Subang Jaya','Puchong','Cheras','Kajang','Bangi','Semenyih','Seri Kembangan','Cyberjaya','Rawang'];
+const N9=['Seremban','Seremban 2','Senawang','Nilai','Mantin','Rantau','Port Dickson','Rembau','Labu'];
+const KEYS=Object.keys(PRICE);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L='zh';
+try{const s=localStorage.getItem('la-lang');if(T[s])L=s}catch(e){}
+function render(){
+  const t=T[L];document.documentElement.lang=L==='zh'?'zh':L;
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t[el.dataset.i]??''});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('#svcGrid').innerHTML=KEYS.map(k=>`<div class="svc"><div class="ic"><svg viewBox="0 0 24 24">${ICON[k]}</svg></div><h3>${t.svc[k][0]}</h3><p>${t.svc[k][1]}</p><div class="from">${t.thFrom} RM${PRICE[k]}</div></div>`).join('');
+  $('#priceRows').innerHTML=KEYS.map(k=>`<tr><td>${t.svc[k][0]}<small>${t.svc[k][1]}</small></td><td class="p">RM${PRICE[k]}</td></tr>`).join('');
+  $('#selChips').innerHTML=SEL.map(x=>`<span>${x}</span>`).join('');
+  $('#n9Chips').innerHTML=N9.map(x=>`<span>${x}</span>`).join('');
+  $('#why').innerHTML=t.why.map(w=>`<div><b>${w[0]}</b><p>${w[1]}</p></div>`).join('');
+  const sv=$('#svc').value,tm=$('#time').selectedIndex;
+  $('#svc').innerHTML=KEYS.map(k=>`<option value="${k}">${t.svc[k][0]}</option>`).join('');
+  if(sv)$('#svc').value=sv;
+  $('#time').innerHTML=t.times.map(x=>`<option>${x}</option>`).join('');
+  if(tm>0)$('#time').selectedIndex=tm;
+  const hello=encodeURIComponent(L==='zh'?'你好 Liang Aircond，我想询问冷气服务。':L==='ms'?'Hai Liang Aircond, saya ingin bertanya tentang servis aircond.':'Hi Liang Aircond, I would like to ask about aircond service.');
+  document.querySelectorAll('.waLink').forEach(a=>a.href=`https://wa.me/${WA}?text=${hello}`);
+  build();
+}
+function build(){
+  const t=T[L],v=id=>$('#'+id).value.trim();
+  const lines=[t.msgHead,
+    `${t.k.name}: ${v('name')}`,
+    `${t.k.area}: ${v('town')}, ${v('state')}`,
+    `${t.k.svc}: ${t.svc[v('svc')]?.[0]||''}`,
+    `${t.k.units}: ${v('units')}`];
+  if(v('date'))lines.push(`${t.k.date}: ${v('date')}`);
+  lines.push(`${t.k.time}: ${v('time')}`);
+  if(v('note'))lines.push(`${t.k.note}: ${v('note')}`);
+  $('#send').href=`https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('la-lang',L)}catch(e){}render()}));
+$('#f').addEventListener('input',()=>{build();['name','town'].forEach(id=>{if($('#'+id).value.trim())$('#'+id).classList.remove('err')});$('#msg').textContent=''});
+$('#f').addEventListener('submit',e=>e.preventDefault());
+$('#send').addEventListener('click',e=>{
+  const bad=['name','town'].filter(id=>!$('#'+id).value.trim());
+  bad.forEach(id=>$('#'+id).classList.add('err'));
+  if(bad.length){e.preventDefault();$('#msg').textContent=T[L].miss;$('#'+bad[0]).focus();return}
+  build();
+});
+try{$('#date').min=new Date().toISOString().slice(0,10)}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
